@@ -21,7 +21,7 @@ with db() as c:
             s=secrets.token_hex(16); c.execute('INSERT INTO users VALUES (?,?,?,?)',(u,s,digest(p,s),r))
 @st.cache_resource
 def train():
-    df=pd.read_csv(BASE/'data/student_performance.csv'); X=df.iloc[:,:4]; y=df.final_score
+    df=pd.read_csv(BASE/'student_performance.csv'); X=df.iloc[:,:4]; y=df.final_score
     a,b,c,d=train_test_split(X,y,test_size=.2,random_state=42)
     m=RandomForestRegressor(n_estimators=150,random_state=42).fit(a,c); pred=m.predict(b)
     return m,mean_absolute_error(d,pred),r2_score(d,pred),list(X.columns)
